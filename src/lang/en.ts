@@ -51,6 +51,7 @@ export default {
   IMPORT_DIALOG_SOURCE_FORMAT: (format: string) => `Will be read as ${format}.`,
   IMPORT_DIALOG_SOURCE_UNKNOWN: 'Pandoc cannot read this kind of file.',
   IMPORT_READER_TOO_OLD: (format: string, version: string) => `Importing ${format} needs Pandoc ${version} or newer.`,
+  IMPORT_LOSES_TABLE_COLUMNS: (version: string) => `Pandoc ${version} loses columns in tables whose first row has fewer cells than the rest. Update Pandoc to 3.15 or newer.`,
   IMPORT_DIALOG_FILE_FILTER: 'Documents Pandoc reads',
   IMPORT_DIALOG_FOLDER: 'Destination folder',
   IMPORT_DIALOG_FOLDER_NONE: 'Where in the vault the note is put.',

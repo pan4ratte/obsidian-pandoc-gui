@@ -2,6 +2,7 @@ import {
   DEFAULT_MARKDOWN_FLAVOUR,
   IMPORT_EXTENSIONS,
   MARKDOWN_FLAVOURS,
+  losesTableColumns,
   readerFor,
   readerSince,
   supportsExtractMedia,
@@ -11,6 +12,7 @@ import {
   supportsTrackChanges,
   writerFor,
 } from '../../src/pandoc/import_format';
+import { parsePandocVersion } from '../../src/pandoc/pandoc';
 
 /*
  * The import dialog asks its questions of the reader the chosen file names, so what matters is that a file is read as
@@ -88,6 +90,23 @@ describe('the markdown a note is written in', () => {
     for (const flavour of MARKDOWN_FLAVOURS.filter(f => f !== 'gfm')) {
       expect(writerFor(flavour)).toBe(flavour);
     }
+  });
+});
+
+describe('Word tables losing columns', () => {
+  test.each([
+    ['3.12.1', false],
+    ['3.13', true],
+    ['3.14', true],
+    ['3.14.0.1', true],
+    ['3.15', false],
+  ])('Pandoc %s: %s', (version, loses) => {
+    expect(losesTableColumns('docx', parsePandocVersion(version))).toBe(loses);
+  });
+
+  test('only Word, and only where the version is known', () => {
+    expect(losesTableColumns('odt', parsePandocVersion('3.14'))).toBe(false);
+    expect(losesTableColumns('docx', null)).toBe(false);
   });
 });
 

@@ -1483,6 +1483,10 @@
   margin-top: var(--size-2-2);
 }
 
+.ex-import-modal.ex-import-modal .ex-import-modal-path > .ex-import-modal-warning {
+  color: var(--text-warning);
+}
+
 /*
  * The table of contents is read across the row instead: the slider names its
  * steps under itself, and beside a label there was not enough of the row left

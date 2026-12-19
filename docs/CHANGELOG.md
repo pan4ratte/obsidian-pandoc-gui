@@ -5,6 +5,7 @@
 
 ### Enhancements and bug fixes
 
+* The import window warns that Pandoc 3.13 and 3.14 can lose table columns in Word documents.
 * The bundled reference documents are updated to Pandoc 3.15.
 
 

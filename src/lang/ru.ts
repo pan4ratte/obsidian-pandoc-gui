@@ -51,6 +51,7 @@ export default {
   IMPORT_DIALOG_SOURCE_FORMAT: (format: string) => `Будет прочитан как ${format}.`,
   IMPORT_DIALOG_SOURCE_UNKNOWN: 'Pandoc не умеет читать файлы этого типа.',
   IMPORT_READER_TOO_OLD: (format: string, version: string) => `Для импорта ${format} нужен Pandoc ${version} или новее.`,
+  IMPORT_LOSES_TABLE_COLUMNS: (version: string) => `Pandoc ${version} теряет столбцы таблиц, в первой строке которых меньше ячеек, чем в остальных. Обновите Pandoc до 3.15 или новее.`,
   IMPORT_DIALOG_FILE_FILTER: 'Документы, понятные Pandoc',
   IMPORT_DIALOG_FOLDER: 'Папка назначения',
   IMPORT_DIALOG_FOLDER_NONE: 'Куда в хранилище попадёт заметка.',

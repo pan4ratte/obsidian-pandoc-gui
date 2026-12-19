@@ -6,6 +6,7 @@ import { MessageBox, confirm } from '../ui/message_box';
 import { reportRun } from '../ui/report_box';
 import { IMPORT_MESSAGES, PandocProgress } from '../ui/progress';
 import { describeExportFailure } from './export_error';
+import type { SemVer } from 'semver';
 import type PandocGuiPlugin from '../main';
 import pandoc from '../pandoc/pandoc';
 import { readerFor, readerSince } from '../pandoc/import_format';
@@ -44,6 +45,15 @@ const openImported = async (app: App, notePath: string): Promise<void> => {
     }
     await new Promise(resolve => window.setTimeout(resolve, 200));
   }
+};
+
+/** The version of the Pandoc an import runs with, where it is known. */
+export const importPandocVersion = async ({ app, manifest, settings }: PandocGuiPlugin): Promise<SemVer | null> => {
+  if (resolveEngine(settings.engineMode, isMobile()) === 'wasm') {
+    return pandoc.parseVersion(settings.wasmVersion ?? '');
+  }
+  const env = createEnv(getPlatformValue(settings.env) ?? {}, { pluginDir: `${vaultRoot(app.vault.adapter)}/${manifest.dir}` });
+  return (await pandoc.getCachedVersion(getPlatformValue(settings.pandocPath), env).catch((): null => null)) ?? null;
 };
 
 /** Convert a file on disk into a note in the vault. Answers whether one was written. */
@@ -99,10 +109,7 @@ export async function importFile(plugin: PandocGuiPlugin, request: ImportRequest
   // Where it is not known, pandoc says so itself.
   const since = readerSince(reader);
   if (since) {
-    const version =
-      engine === 'wasm'
-        ? pandoc.parseVersion(globalSetting.wasmVersion ?? '')
-        : await pandoc.getCachedVersion(getPlatformValue(globalSetting.pandocPath), env).catch((): null => null);
+    const version = await importPandocVersion(plugin);
     if (version && version.compare(since) < 0) {
       new MessageBox(app, { title: t.IMPORT_ERROR_TITLE, message: t.IMPORT_READER_TOO_OLD(reader, since), buttons: 'Ok' }).open();
       return false;

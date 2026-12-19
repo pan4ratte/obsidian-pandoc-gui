@@ -1,16 +1,17 @@
 import { stem } from '../../system/paths';
 import { Notice } from 'obsidian';
-import { JSX, Show, createMemo, createRoot, createSignal, onCleanup, untrack } from 'solid-js';
+import { JSX, Show, createMemo, createResource, createRoot, createSignal, onCleanup, untrack } from 'solid-js';
 import { createStore } from 'solid-js/store';
 import { insert } from 'solid-js/web';
 import type PandocGuiPlugin from '../../main';
 import { t } from '../../lang/helpers';
-import { importFile } from '../../convert/import';
+import { importFile, importPandocVersion } from '../../convert/import';
 import { isMobileUi, vaultRoot } from '../../system/platform';
 import {
   DEFAULT_MARKDOWN_FLAVOUR,
   IMPORT_EXTENSIONS,
   MARKDOWN_FLAVOURS,
+  losesTableColumns,
   readerFor,
   supportsExtractMedia,
   supportsMetadata,
@@ -45,7 +46,7 @@ const defaultMediaFolder = (folder: string): string => (folder ? `${folder}/medi
  * Written out rather than asked of `Setting`, whose description belongs to the label block: what a path row wants is
  * the description after the field, and a box cannot hold a thing that stands outside it.
  */
-const PathSetting = (props: { name: string; description?: string; children?: JSX.Element }) => (
+const PathSetting = (props: { name: string; description?: string; warning?: string; children?: JSX.Element }) => (
   <div class="setting-item ex-import-modal-path">
     <div class="setting-item-info">
       <div class="setting-item-name">{props.name}</div>
@@ -54,6 +55,9 @@ const PathSetting = (props: { name: string; description?: string; children?: JSX
     {/* A row asked nothing gets no empty block under its field. */}
     <Show when={props.description}>
       <div class="setting-item-description">{props.description}</div>
+    </Show>
+    <Show when={props.warning}>
+      <div class="setting-item-description ex-import-modal-warning">{props.warning}</div>
     </Show>
   </div>
 );
@@ -80,6 +84,8 @@ const Dialog = (props: { plugin: PandocGuiPlugin; onClose?: () => void }) => {
   });
 
   const reader = createMemo(() => readerFor(source()));
+  const [version] = createResource(() => importPandocVersion(props.plugin));
+  const sourceWarning = () => (losesTableColumns(reader(), version()) ? t.IMPORT_LOSES_TABLE_COLUMNS(version().version) : undefined);
   // What the vault calls the chosen file, for the field that names one of its own.
   const vaultFile = createMemo(() => {
     const root = `${vaultRoot(app.vault.adapter)}/`;
@@ -149,7 +155,7 @@ const Dialog = (props: { plugin: PandocGuiPlugin; onClose?: () => void }) => {
           />
         </Setting>
 
-        <PathSetting name={t.IMPORT_DIALOG_SOURCE} description={sourceDescription()}>
+        <PathSetting name={t.IMPORT_DIALOG_SOURCE} description={sourceDescription()} warning={sourceWarning()}>
           {/* A file from anywhere on a desktop; on a phone, one that is already in the vault — there is no other
               document it could reach. */}
           <Show

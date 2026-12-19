@@ -1,5 +1,7 @@
 /* What pandoc can read a file as on the way into the vault, and what that reader can be asked to do. */
 
+import type { SemVer } from 'semver';
+
 /** The markdown a note can be written in, in the order the dialog offers them. */
 export const MARKDOWN_FLAVOURS = [
   'gfm',
@@ -90,6 +92,10 @@ const READER_SINCE: Record<string, string> = {
 
 /** The Pandoc a reader needs, where it is newer than the plugin's oldest. */
 export const readerSince = (reader?: string): string | undefined => (reader ? READER_SINCE[reader] : undefined);
+
+/** Pandoc 3.13 and 3.14 drop the columns a Word table's first row does not have, and say nothing. */
+export const losesTableColumns = (reader?: string, version?: SemVer | null): boolean =>
+  reader === 'docx' && !!version && version.compare('3.13.0') >= 0 && version.compare('3.15.0') < 0;
 
 const supportedBy = (readers: readonly string[]) => {
   const supported = new Set(readers);
