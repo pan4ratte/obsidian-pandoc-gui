@@ -44,13 +44,13 @@ With Pandoc WASM supported, you can install it into the plugin if you like: the 
 
 The “Import a file and convert it to a note” command calls the import dialog and asks for the flavour of Markdown to format it in and the folder to put it in, and lets the reading and the writing be set more finely: Word's tracked changes, images extracted into a folder of the vault, the document's details kept as the note's properties, shifted headings, line wrapping and heading style.
 
-<p align="center"><img alt="The import window with a Word document" src="https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/import.png" width="480"></p>
+![The import window with a Word document](https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/import.png)
 
 ### 6. A store of lua filters
 
 A lua filter is a small script Pandoc applies to the document on export, which lets you tune the document more finely still: page breaks in Word, diagrams from Mermaid code blocks, embedded notes, chemical formulas or sheet music. The filter store offers more than three dozen of them, grouped by the problem they solve, each naming what it requires. A filter of your own can be added too — pasted into the store, or chosen as a file on the computer — and edited afterwards.
 
-<p align="center"><img alt="The lua-filter store with two filters installed" src="https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/filter-store.png" width="480"></p>
+![The lua-filter store with two filters installed](https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/filter-store.png)
 
 ### 7. Pandoc, watched over
 

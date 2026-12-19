@@ -135,6 +135,9 @@ function around(boxes, margin = 16) {
 /** A dialog without its own border, the frame drawing one. */
 const inside = box => ({ x: box.x + 1, y: box.y + 1, width: box.width - 2, height: box.height - 2 });
 
+/** A window whose whole width makes a 16:9 crop, without the tab bar above and the status bar below. */
+const WIDE = { width: 1476, height: 910, crop: { x: 0, y: 40, width: 1476, height: 830.25 } };
+
 /** The Word template in the editor: its first cards, and the formatting ones under the advanced options. */
 async function templateEditor(page) {
   await page.resize(1600, 1300);
@@ -235,10 +238,10 @@ async function syntax(page) {
   return [await page.capture(area)];
 }
 
-/** The import dialog with a Word document chosen, down to the options for reading it. */
+/** The import dialog over the note, with a Word document chosen. */
 async function importing(page) {
-  await page.resize(1600, 1300);
-  const dialog = await page.call(
+  await page.resize(WIDE.width, WIDE.height);
+  await page.call(
     async (note, source) => {
       await __shot.reset(note);
       // The build the vault downloads is the newest, so no warning about an older installed one is in the shot.
@@ -249,25 +252,22 @@ async function importing(page) {
       __shot.fill(modal.querySelector('.ex-import-modal-path input'), source);
       await __shot.sleep(800);
       settings.engineMode = 'auto';
-      const box = __shot.box(modal);
-      const card = __shot.box(modal.querySelector('.mod-toggle').parentElement);
-      return { ...box, height: card.bottom + 20 - box.y };
     },
     DEMO.note,
     DEMO.source
   );
-  return [await page.capture(inside(dialog))];
+  return [await page.capture(WIDE.crop)];
 }
 
-/** The store with two filters installed, ending on a whole card. */
+/** The store over the settings, with two filters installed. The height ends it on a whole card. */
 async function filterStore(page) {
-  await page.resize(1600, 1100);
-  const store = await page.call(
+  await page.resize(WIDE.width, WIDE.height);
+  await page.call(
     async (note, filters) => {
       await __shot.reset(note);
       await __shot.openSettings();
       [...document.querySelectorAll('.ex-settings-root button')].find(el => el.textContent.includes('store')).click();
-      const modal = await __shot.modal('.ex-lua-modal');
+      await __shot.modal('.ex-lua-modal');
       const cards = () => [...document.querySelectorAll('.ex-lua-card')];
       await __shot.waitFor(() => cards().length > 10);
       for (const name of filters) {
@@ -279,15 +279,11 @@ async function filterStore(page) {
       const list = document.querySelector('.ex-lua-list');
       __shot.scroller(list).scrollTop = 0;
       await __shot.sleep(500);
-      const box = __shot.box(modal);
-      const whole = cards().filter(card => __shot.box(card).bottom < box.bottom - 24);
-      __shot.hide(cards()[whole.length]);
-      return { ...box, height: __shot.box(whole.pop()).bottom + 20 - box.y };
     },
     DEMO.note,
     DEMO.filters
   );
-  return [await page.capture(inside(store))];
+  return [await page.capture(WIDE.crop)];
 }
 
 /** The cards over the settings: both Pandocs, the manual, the changelog and the guide. */

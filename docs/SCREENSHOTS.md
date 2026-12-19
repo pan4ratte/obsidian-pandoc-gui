@@ -53,8 +53,8 @@ shot that runs without an error can still frame something wrong.
 | `export.png` | 2 | The templates a vault starts with, and the export window |
 | `syntax.png` | 3 | The note beside the PDF it has just been exported to, through Typst |
 | `mobile.png` | 4 | The settings and the export window on an emulated phone |
-| `import.png` | 5 | The import window with a Word document chosen |
-| `filter-store.png` | 6 | The store with two filters installed |
+| `import.png` | 5 | The import window with a Word document chosen, over the note, 16:9 |
+| `filter-store.png` | 6 | The store with two filters installed, over the settings, 16:9 |
 | `dashboard.png` | 7 | The cards at the top of the settings |
 
 The paths in `export` and `import` are made up (`DEMO` in `vault.mjs`), so that
