@@ -109,7 +109,8 @@ const unquote = (line: string, depth: number): string => {
   return rest;
 };
 
-const INLINE_CODE = /(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
+// No lookbehind: iOS before 16.4 cannot parse one, and the plugin would not load. Unpaired backticks match with no content.
+const INLINE_CODE = /(`+)(?!`)(.*?[^`\r\n\u2028\u2029])\1(?!`)|`+/g;
 
 /** Every Dataview query in a note's body, in the order written: fenced blocks, in blockquotes too, and inline `= …`. */
 export const findQueries = (body: string, syntax: QuerySyntax = DEFAULT_SYNTAX): Query[] => {
@@ -153,6 +154,9 @@ export const findQueries = (body: string, syntax: QuerySyntax = DEFAULT_SYNTAX):
       continue;
     }
     for (const [, , content] of line.matchAll(INLINE_CODE)) {
+      if (!content) {
+        continue;
+      }
       const text = content.trim();
       if (text.startsWith(syntax.inlineJsPrefix) || !text.startsWith(syntax.inlinePrefix)) {
         continue;

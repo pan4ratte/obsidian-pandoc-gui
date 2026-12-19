@@ -43,6 +43,12 @@ describe('findQueries', () => {
     expect(findQueries(note)).toEqual([]);
   });
 
+  test('pairs inline backticks as Markdown does', () => {
+    const codes = (note: string) => findQueries(note).map(q => q.code);
+    expect(codes('``= a`b`` and `= c`')).toEqual(['= a`b', '= c']);
+    expect(codes('```= a`` then `= b`')).toEqual(['= b']);
+  });
+
   test('follows Dataview’s own settings', () => {
     const note = ['```js-dv', 'dv.list([])', '```', '```dataviewjs', 'dv.list([])', '```', '`= 1` and `$= 2`'].join('\n');
     expect(findQueries(note, { ...DEFAULT_SYNTAX, jsKeyword: 'js-dv' }).map(q => q.kind)).toEqual(['js', 'inline']);

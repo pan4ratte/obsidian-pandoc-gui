@@ -132,7 +132,7 @@ const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The filter as the plugin writes it, or by its name alone, which Pandoc 3.14 finds in the plugin's data folder. */
 const ownFilterFlag = (fileName: string, flags = '') =>
-  new RegExp(String.raw`(?<=^|\s)(?:--lua-filter|-L)[= ]"?(?:\$\{luaDir\}/)?${escapeRegExp(fileName)}"?(?=\s|$)`, flags);
+  new RegExp(String.raw`(?:^|\s)(?:--lua-filter|-L)[= ]"?(?:\$\{luaDir\}/)?${escapeRegExp(fileName)}"?(?=\s|$)`, flags);
 
 /** Whether `args` already runs the filter. */
 export const hasLuaFilterArg = (args: string | undefined, fileName: string) => !!args && ownFilterFlag(fileName).test(args);
