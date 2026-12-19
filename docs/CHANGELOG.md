@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 3.2.1
+
+### Enhancements and bug fixes
+
+* The bundled reference documents are updated to Pandoc 3.15.
+
+
 ## 3.2.0
 
 ### New features
