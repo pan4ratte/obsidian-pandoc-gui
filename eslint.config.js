@@ -3,11 +3,13 @@ import tseslint from 'typescript-eslint';
 import obsidianmd from 'eslint-plugin-obsidianmd';
 import globals from 'globals';
 
+const SCRIPTS = ['**/*.{js,mjs,cjs,ts,tsx}'];
+
 export default tseslint.config(
   // `main.js` is built output.
   { ignores: ['main.js', 'coverage/'] },
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
+  // Scripts only: Obsidian's ruleset below also lints `package.json`, `manifest.json` and `LICENSE`.
+  { files: SCRIPTS, extends: [js.configs.recommended, ...tseslint.configs.recommended] },
   // Obsidian's own ruleset, which checks what a plugin is reviewed against
   // rather than what TypeScript can see.
   ...obsidianmd.configs.recommended,
@@ -26,7 +28,7 @@ export default tseslint.config(
     // Everything, `.tsx` included. The components were excluded for as long as
     // the config had a `--ext .ts,.js` flag behind it, which is how they came to
     // be the half of the source nothing checked.
-    files: ['**/*.{js,mjs,cjs,ts,tsx}'],
+    files: SCRIPTS,
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

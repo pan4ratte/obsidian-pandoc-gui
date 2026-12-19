@@ -147,7 +147,7 @@ export const TextArea = (props: {
     // Measured with nothing of its own in the way. `scrollHeight` is content and padding, so a border-box height has
     // to carry whatever else stands between the two — the borders, and a horizontal scrollbar where the field scrolls
     // rather than wraps, which would otherwise take the last line's worth of room from under it.
-    el.setCssStyles({ height: 'auto' });
+    el.setCssStyles({ height: '' });
     el.setCssStyles({ height: `${el.scrollHeight + el.offsetHeight - el.clientHeight}px` });
   };
 
