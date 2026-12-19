@@ -17,6 +17,7 @@
     "docs:catalogue:check": "node scripts/gen-catalogue.js --check",
     "gen:references": "node scripts/gen-references.mjs",
     "gen:references:check": "node scripts/gen-references.mjs --check",
+    "screenshots": "node scripts/screenshots/run.mjs",
     "test": "vitest run"
   },
   "keywords": [],

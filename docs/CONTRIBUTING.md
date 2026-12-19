@@ -111,8 +111,9 @@ their own. Anything else `package.json`'s `scripts` offers is fair game too.
 | `lua-filters/` | The filters: `bundled/` is what the plugin ships, the rest is the store's catalogue. See its [readme](../lua-filters/README.md). |
 | `textemplate/` | LaTeX templates embedded into the build alongside the bundled filters. Both are written into the plugin folder's `pandoc/` — `filters/` and `templates/` — a Pandoc data folder that `PANDOC_DATA_DIRS` points Pandoc 3.14 and newer at. |
 | `reference-docs/` | Pandoc's own `reference.docx`, `.odt` and `.pptx`. Carried into the build by the generated `src/pandoc/reference_data.ts`. See below. |
-| `docs/` | This file, the changelog, the user guide and the Russian readme. |
-| `scripts/` | `gen-catalogue.js`, which writes the catalogue table in the readme, and `version.mjs`, which bumps the version across `package.json`, `manifest.json` and `versions.json`. |
+| `docs/` | This file, the changelog, the user guide, the Russian readme and the notes on the [screenshots](SCREENSHOTS.md). |
+| `assets/` | The readme's screenshots, taken by `npm run screenshots` and never by hand. |
+| `scripts/` | `gen-catalogue.js`, which writes the catalogue table in the readme, and `version.mjs`, which bumps the version across `package.json`, `manifest.json` and `versions.json`. `screenshots/` takes the readme's screenshots. |
 | `tools/` | Build helpers the vite and vitest configs load. |
 | `tests/` | Vitest specs, laid out to mirror `src/`. Some shell out to the real Pandoc. |
 | `styles.css` | The stylesheet, edited by hand. |

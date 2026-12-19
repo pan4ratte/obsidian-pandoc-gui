@@ -20,29 +20,43 @@ Export and import notes with Pandoc without touching the command line: every opt
 
 A flexible template editor lets you set up how notes are exported without using the command line. Everything is configurable: the table of contents and its depth, section numbering, the PDF engine, syntax highlighting, maths rendering, paper and font size, text direction, footnote placement and much more.
 
+![The Word template in the editor: table of contents, numbering and document formatting](https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/template-editor.png)
+
 ### 2. Dozens of export formats
 
 Word, OpenOffice (flat .fodt included), PDF, LaTeX (a whole document or a fragment to paste into an existing project), HTML, EPUB, Beamer and reveal.js slides, PowerPoint, Markdown in CommonMark, GFM or Hugo flavours, Typst, TextBundle, RTF, MediaWiki, reStructuredText, Textile, OPML, plain text and a BibTeX bibliography of everything a note cites.
+
+![The table of export templates and the export window](https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/export.png)
 
 ### 3. Exports that respect Obsidian's syntax
 
 The plugin works around many of the problems of Pandoc itself and of other export plugins for Obsidian. Embedding `![[notes]]` and `![[notes#sections]]`, for one, works in full. Excalidraw drawings reach the document as pictures rather than as the JSON they are stored as. Dataview queries are exported the way they look in the note — as tables and lists rather than as code. Highlights survive, `$$…$$` blocks are put back together, and every `$today` in the note becomes today's date. Advanced settings and tweaks switch on the rest of the syntax — callouts, emoji shortcodes, bare URLs, hard line breaks and more.
 
+![A note with an embedded section, a formula and a highlight beside the PDF it is exported to](https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/syntax.png)
+
 ### 4. Mobile support
 
 With Pandoc WASM supported, you can install it into the plugin if you like: the process is automatic and asks nothing of you. Pandoc WASM runs inside Obsidian itself and takes next to no room on disk. Exporting and importing on a phone work as they do on a computer, except that they happen in the vault, and some of the features are limited by the platform itself.
+
+<p align="center"><img alt="The plugin settings with Pandoc WASM and the export window on a phone" src="https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/mobile.png" width="560"></p>
 
 ### 5. Import files to the vault
 
 The “Import a file and convert it to a note” command calls the import dialog and asks for the flavour of Markdown to format it in and the folder to put it in, and lets the reading and the writing be set more finely: Word's tracked changes, images extracted into a folder of the vault, the document's details kept as the note's properties, shifted headings, line wrapping and heading style.
 
+<p align="center"><img alt="The import window with a Word document" src="https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/import.png" width="480"></p>
+
 ### 6. A store of lua filters
 
 A lua filter is a small script Pandoc applies to the document on export, which lets you tune the document more finely still: page breaks in Word, diagrams from Mermaid code blocks, embedded notes, chemical formulas or sheet music. The filter store offers more than three dozen of them, grouped by the problem they solve, each naming what it requires. A filter of your own can be added too — pasted into the store, or chosen as a file on the computer — and edited afterwards.
 
+<p align="center"><img alt="The lua-filter store with two filters installed" src="https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/filter-store.png" width="480"></p>
+
 ### 7. Pandoc, watched over
 
 The plugin tracks Pandoc releases and offers to install them: the installed Pandoc is updated by hand, while Pandoc WASM updates itself. Pandoc's manual can be opened straight from the plugin too, and the update button leads to the new version's changelog.
+
+![The Pandoc and Pandoc WASM cards with their versions, the Pandoc manual, the changelog and the user guide](https://raw.githubusercontent.com/pan4ratte/obsidian-pandoc-gui/main/assets/dashboard.png)
 
 
 ## Installation

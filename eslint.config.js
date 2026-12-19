@@ -102,5 +102,15 @@ export default tseslint.config(
     files: ['scripts/**/*.{js,mjs,cjs}', 'version.mjs'],
     languageOptions: { globals: globals.node },
     rules: { 'obsidianmd/rule-custom-message': 'off' },
+  },
+  {
+    // The screenshot routine (docs/SCREENSHOTS.md) hands functions to a running Obsidian, where these are globals.
+    files: ['scripts/screenshots/**/*.mjs'],
+    languageOptions: { globals: { ...globals.browser, app: 'readonly', __shot: 'readonly' } },
+    rules: {
+      'no-restricted-globals': 'off',
+      'obsidianmd/hardcoded-config-path': 'off',
+      'obsidianmd/prefer-window-timers': 'off',
+    },
   }
 );
